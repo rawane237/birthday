@@ -1238,5 +1238,28 @@ Your smile lights up every room, your kindness makes the world softer, and your 
       if (document.hidden && isPlaying && mode === 'builtin') { pause(); playerStatus.textContent = 'Paused (tab hidden)'; }
     });
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    projectId: "birthday-9b9ae",
+    storageBucket: "birthday-9b9ae.firebasestorage.app",
+    messagingSenderId: "1061363808633",
+    appId: "1:1061363808633:web:fd04c2a286de78721c17a8",
+    measurementId: "G-9ZQD4NDDC6"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  onSnapshot(doc(db, "gifts", "main"), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    if (data && data.message) {
+      document.body.insertAdjacentHTML("beforeend", `<div style="position:fixed;bottom:16px;left:16px;background:#1a1016;color:#fff;padding:10px 14px;border-radius:12px;z-index:9999;">${data.message}</div>`);
+    }
+  });
+</script>
 </body>
 </html>
